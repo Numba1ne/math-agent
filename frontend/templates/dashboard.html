@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Student Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3a86ffff",
+                        "amber-gold": "#ffbe0bff",
+                        "blaze-orange": "#fb5607ff",
+                        "neon-pink": "#ff006eff",
+                        "blue-violet": "#8338ecff",
+                        "azure-blue": "#3a86ffff",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1A2333",
+                        "surface-variant-light": "#f0f2f4",
+                        "surface-variant-dark": "#252e40",
+                    },
+                    fontFamily: {
+                        "display": ["Merriweather", "serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        :root {
+          --amber-gold: #ffbe0bff;
+          --blaze-orange: #fb5607ff;
+          --neon-pink: #ff006eff;
+          --blue-violet: #8338ecff;
+          --azure-blue: #3a86ffff;
+        }
+    </style>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#111318] dark:text-white overflow-x-hidden min-h-screen pb-24">
+<header class="flex items-center justify-between p-4 pt-6 bg-surface-light dark:bg-surface-dark sticky top-0 z-10 shadow-sm">
+<div class="flex flex-col">
+<h2 class="text-xl font-bold leading-tight tracking-[-0.015em] text-[#111318] dark:text-white">Good afternoon, Alex!</h2>
+<p class="text-sm text-[#616f89] dark:text-gray-400 font-medium">Ready to crush some math?</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="relative flex items-center justify-center w-10 h-10 rounded-full bg-surface-variant-light dark:bg-surface-variant-dark hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+<span class="material-symbols-outlined text-[#111318] dark:text-white">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-neon-pink rounded-full border border-white dark:border-[#101622]"></span>
+</button>
+<div class="w-10 h-10 rounded-full bg-azure-blue/20 flex items-center justify-center overflow-hidden border-2 border-azure-blue">
+<div class="w-full h-full bg-cover bg-center" data-alt="Student profile avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAYjTslO8tE16milHndNiAee0wZkiJVh6XoR87isrGdlAwidCIQF5DKHoKy6QtSqN1hwaHBeiyb0tRcTz37k9JfJdq2XNAF5z6EbjCv5ipN9KsW4SsE9uKX5KP_EyFcutt7pSPF94jkqDx4Kkh-S4Lp6HSyWiPSCi-GI6UAvrjCQAG_jdH2ds0soLag-U1m89a9aCtS7WgpKroo4UGpM9_FHpaQiAHEfcwDkpw0NE6NIBn_lGVBXfbJpyFtipwNkE1wvetlbeouvwRK');"></div>
+</div>
+</div>
+</header>
+<div class="px-4 py-6">
+<div class="flex flex-wrap gap-4">
+<div class="flex flex-1 min-w-[150px] flex-col gap-2 rounded-lg p-5 bg-white dark:bg-surface-dark shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-none border border-transparent dark:border-gray-800">
+<div class="flex items-center gap-2">
+<span class="p-1.5 rounded-md bg-blaze-orange/10 dark:bg-blaze-orange/20 text-blaze-orange">
+<span class="material-symbols-outlined text-[20px] filled">local_fire_department</span>
+</span>
+<p class="text-[#616f89] dark:text-gray-400 text-sm font-bold">Current Streak</p>
+</div>
+<p class="text-[#111318] dark:text-white tracking-tight text-2xl font-bold leading-tight">12 Days</p>
+</div>
+<div class="flex flex-1 min-w-[150px] flex-col gap-2 rounded-lg p-5 bg-white dark:bg-surface-dark shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-none border border-transparent dark:border-gray-800">
+<div class="flex items-center gap-2">
+<span class="p-1.5 rounded-md bg-blue-violet/10 text-blue-violet">
+<span class="material-symbols-outlined text-[20px]">leaderboard</span>
+</span>
+<p class="text-[#616f89] dark:text-gray-400 text-sm font-bold">Weekly Rank</p>
+</div>
+<p class="text-[#111318] dark:text-white tracking-tight text-2xl font-bold leading-tight">Top 10%</p>
+</div>
+</div>
+</div>
+<section class="flex flex-col gap-3 px-4 mb-6">
+<h2 class="text-[#111318] dark:text-white text-lg font-bold leading-tight">Continue Learning</h2>
+<div class="flex flex-col rounded-lg bg-white dark:bg-surface-dark shadow-[0_2px_12px_rgba(0,0,0,0.08)] dark:shadow-none overflow-hidden border border-transparent dark:border-gray-800">
+<div class="w-full bg-gray-100 dark:bg-gray-700 h-1.5">
+<div class="bg-neon-pink h-1.5 rounded-r-full" style="width: 60%;"></div>
+</div>
+<div class="flex items-stretch p-4 gap-4">
+<div class="flex flex-[2_2_0px] flex-col justify-between gap-4">
+<div class="flex flex-col gap-1">
+<span class="text-xs font-bold text-blue-violet uppercase tracking-wider">Algebra</span>
+<p class="text-[#111318] dark:text-white text-lg font-bold leading-tight">Quadratic Equations</p>
+<p class="text-[#616f89] dark:text-gray-400 text-sm font-medium leading-normal flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+                            15 min left • Step 3 of 5
+                        </p>
+</div>
+<button class="flex w-fit cursor-pointer items-center justify-center rounded-lg h-9 px-5 bg-azure-blue hover:bg-blue-600 transition-colors text-white text-sm font-bold shadow-sm shadow-azure-blue/30 dark:shadow-none">
+                        Resume Learning
+                    </button>
+</div>
+<div class="w-24 bg-center bg-no-repeat bg-cover rounded-lg shrink-0 hidden sm:block" data-alt="Abstract geometric shapes representing quadratic equations" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB7Yl2EJUTAgT7tto7xXekVZeupEckxkbe9NSgm5kVy_jNFW1LudPooliDhhIvpRUyPxeuMM-J5n5Cf8SUz69znuCDffL_-Z4h1wSTs6BGFOsrzExONDf4_WCu1Np9TRbYPmd7Sp_A77V1QAMjEWjg1QE_vfYFEOXfdB2DfoQ7SmTOlYoM7iXDZwHvT17I0ds2kfDuYHXJa3YacUtmtgrw49rmmSDweGZbNr2QXHOZHpPvK4cVNEf6wRn9RVsw5x-9tX1W7SwcMCBqI");'>
+</div>
+<div class="w-20 bg-azure-blue/10 rounded-lg shrink-0 flex items-center justify-center sm:hidden">
+<span class="material-symbols-outlined text-azure-blue text-4xl">function</span>
+</div>
+</div>
+</div>
+</section>
+<section class="flex flex-col gap-3 px-4 mb-8">
+<h2 class="text-[#111318] dark:text-white text-lg font-bold leading-tight">Quick Actions</h2>
+<div class="grid grid-cols-2 gap-3">
+<a href="/exam-simulation" class="flex flex-col items-start gap-3 p-4 rounded-lg bg-white dark:bg-surface-dark border border-transparent dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors shadow-sm">
+<div class="w-10 h-10 rounded-full bg-blue-violet/10 flex items-center justify-center text-blue-violet">
+<span class="material-symbols-outlined">quiz</span>
+</div>
+<span class="text-[#111318] dark:text-white font-bold text-sm">Mock Exam</span>
+</a>
+<a href="/math-practice" class="flex flex-col items-start gap-3 p-4 rounded-lg bg-white dark:bg-surface-dark border border-transparent dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors shadow-sm">
+<div class="w-10 h-10 rounded-full bg-azure-blue/10 flex items-center justify-center text-azure-blue">
+<span class="material-symbols-outlined">style</span>
+</div>
+<span class="text-[#111318] dark:text-white font-bold text-sm">Flashcards</span>
+</a>
+<a href="/performance-analytics" class="flex flex-col items-start gap-3 p-4 rounded-lg bg-white dark:bg-surface-dark border border-transparent dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors shadow-sm">
+<div class="w-10 h-10 rounded-full bg-neon-pink/10 flex items-center justify-center text-neon-pink">
+<span class="material-symbols-outlined">error</span>
+</div>
+<span class="text-[#111318] dark:text-white font-bold text-sm">Weakness Review</span>
+</a>
+<a href="/topic-selection" class="flex flex-col items-start gap-3 p-4 rounded-lg bg-white dark:bg-surface-dark border border-transparent dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors shadow-sm">
+<div class="w-10 h-10 rounded-full bg-amber-gold/10 flex items-center justify-center text-amber-gold">
+<span class="material-symbols-outlined">emoji_events</span>
+</div>
+<span class="text-[#111318] dark:text-white font-bold text-sm">Challenge Mode</span>
+</a>
+</div>
+</section>
+<section class="flex flex-col gap-3 px-4">
+<div class="flex items-center justify-between">
+<h2 class="text-[#111318] dark:text-white text-lg font-bold leading-tight">Your Path</h2>
+<button class="text-azure-blue text-sm font-bold">See All</button>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between p-4 rounded-lg bg-white dark:bg-surface-dark border border-transparent dark:border-gray-800 shadow-sm">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center w-10 h-10 rounded-full bg-azure-blue/10 text-azure-blue">
+<span class="material-symbols-outlined">lock_open</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[#111318] dark:text-white font-bold">Statistics</span>
+<span class="text-xs text-[#616f89] dark:text-gray-400 font-medium">Next Up</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-gray-400">chevron_right</span>
+</div>
+<div class="flex items-center justify-between p-4 rounded-lg bg-surface-variant-light dark:bg-surface-variant-dark/50 border border-transparent dark:border-gray-800 opacity-80">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-500">
+<span class="material-symbols-outlined">lock</span>
+</div>
+<div class="flex flex-col">
+<span class="text-gray-500 dark:text-gray-400 font-bold">Trigonometry</span>
+<span class="text-xs text-gray-400 dark:text-gray-500 font-medium">Complete previous to unlock</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 rounded-lg bg-surface-variant-light dark:bg-surface-variant-dark/50 border border-transparent dark:border-gray-800 opacity-80">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-500">
+<span class="material-symbols-outlined">lock</span>
+</div>
+<div class="flex flex-col">
+<span class="text-gray-500 dark:text-gray-400 font-bold">Calculus</span>
+<span class="text-xs text-gray-400 dark:text-gray-500 font-medium">Locked</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="flex flex-col gap-3 px-4 mt-8">
+    <h2 class="text-[#111318] dark:text-white text-lg font-bold leading-tight">Chat with Math AI</h2>
+    <div id="chat-history" class="w-full h-64 p-4 bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 rounded-xl shadow-sm overflow-y-auto space-y-4"></div>
+    <form id="chat-form" class="flex items-center gap-3">
+        <input type="text" name="message" id="message" class="flex-1 h-12 px-4 rounded-lg bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-azure-blue focus:outline-none" placeholder="Ask a math question...">
+        <button type="submit" class="w-12 h-12 flex items-center justify-center rounded-lg bg-azure-blue text-white hover:bg-blue-600 transition-colors">
+            <span class="material-symbols-outlined">send</span>
+        </button>
+    </form>
+</section>
+
+<script>
+    const chatHistory = document.getElementById('chat-history');
+    const chatForm = document.getElementById('chat-form');
+    const messageInput = document.getElementById('message');
+
+    chatForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const message = messageInput.value;
+        messageInput.value = '';
+
+        const userMessage = document.createElement('div');
+        userMessage.textContent = `You: ${message}`;
+        chatHistory.appendChild(userMessage);
+
+        const botMessage = document.createElement('div');
+        botMessage.textContent = 'Math AI: ';
+        chatHistory.appendChild(botMessage);
+
+        const response = await fetch('/chat', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: `message=${encodeURIComponent(message)}`,
+        });
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+
+        while (true) {
+            const { value, done } = await reader.read();
+            if (done) {
+                break;
+            }
+            const chunk = decoder.decode(value);
+            botMessage.textContent += chunk;
+        }
+    });
+</script>
+<nav class="fixed bottom-0 w-full bg-white dark:bg-[#1A2333] border-t border-gray-100 dark:border-gray-800 px-6 py-3 flex justify-between items-center z-50">
+<a href="/dashboard" class="flex flex-col items-center gap-1 w-16 group">
+<span class="material-symbols-outlined text-azure-blue text-2xl filled">home</span>
+<span class="text-xs font-bold text-azure-blue">Home</span>
+</a>
+<a href="/topic-selection" class="flex flex-col items-center gap-1 w-16 group">
+<span class="material-symbols-outlined text-gray-400 dark:text-gray-500 group-hover:text-[#111318] dark:group-hover:text-white transition-colors text-2xl">explore</span>
+<span class="text-xs font-medium text-gray-400 dark:text-gray-500 group-hover:text-[#111318] dark:group-hover:text-white transition-colors">Explore</span>
+</a>
+<a href="/performance-analytics" class="flex flex-col items-center gap-1 w-16 group">
+<span class="material-symbols-outlined text-gray-400 dark:text-gray-500 group-hover:text-[#111318] dark:group-hover:text-white transition-colors text-2xl">bar_chart</span>
+<span class="text-xs font-medium text-gray-400 dark:text-gray-500 group-hover:text-[#111318] dark:group-hover:text-white transition-colors">Analytics</span>
+</a>
+<a href="#" class="flex flex-col items-center gap-1 w-16 group">
+<span class="material-symbols-outlined text-gray-400 dark:text-gray-500 group-hover:text-[#111318] dark:group-hover:text-white transition-colors text-2xl">person</span>
+<span class="text-xs font-medium text-gray-400 dark:text-gray-500 group-hover:text-[#111318] dark:group-hover:text-white transition-colors">Profile</span>
+</a>
+</nav>
+
+</body></html>
