@@ -3,7 +3,7 @@ import math
 import statistics
 from pathlib import Path
 from typing import List, Optional
-from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_core.messages import SystemMessage
 from langchain_openai import ChatOpenAI
 from langchain.tools import tool
 from langgraph.prebuilt import create_react_agent
@@ -598,7 +598,6 @@ def get_all_tools():
         percentage, percentage_of, ratio_simplify,
     ]
 
-
 def initialize_agent():
     """Initialize the math agent with all tools. Returns (agent_executor, system_message, api_status)."""
     # Try OpenAI API key first, fallback to OpenRouter
@@ -638,50 +637,3 @@ def initialize_agent():
     system_message = SystemMessage(content=system_prompt)
     
     return agent_executor, system_message, api_status
-
-
-def main():
-    agent_executor, system_message, api_status = initialize_agent()
-    print(api_status)
-
-    print("Welcome! I'm your comprehensive Math AI assistant for secondary school exam preparation.")
-    print("I can help you with:")
-    print("  📐 Algebra: Solving equations, factoring, expanding expressions")
-    print("  📏 Geometry: Areas, volumes, perimeters, Pythagorean theorem")
-    print("  📊 Trigonometry: sin, cos, tan, and their inverses")
-    print("  📈 Statistics: Mean, median, mode, standard deviation, variance")
-    print("  🔢 Sequences: Arithmetic and geometric sequences")
-    print("  📉 Logarithms and exponentials")
-    print("  ➕ Basic arithmetic, percentages, and ratios")
-    print("\nType 'quit' to exit.")
-
-    while True:
-        user_input = input("\nYou: ").strip()
-
-        if user_input.lower() == "quit":
-            print("Goodbye!")
-            break
-
-        if not user_input:
-            continue
-
-        print("\nAssistant: ", end="")
-        try:
-            # Create messages with system instruction
-            messages = [
-                system_message,
-                HumanMessage(content=user_input)
-            ]
-            
-            for chunk in agent_executor.stream({"messages": messages}):
-                if "agent" in chunk and "messages" in chunk["agent"]:
-                    for message in chunk["agent"]["messages"]:
-                        print(message.content, end="")
-            print()
-        except Exception as e:
-            print(f"\nError: {e}")
-            print("Please try again with a different question.")
-
-
-if __name__ == "__main__":
-    main()
